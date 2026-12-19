@@ -6,11 +6,10 @@ import UIKit
 /// Bridges the Overview profile sheet's content-hugging height to the enclosing
 /// `UISheetPresentationController` as a single custom detent.
 ///
-/// SwiftUI's `.presentationDetents([.height(...)])` snapshots its detent while the sheet is being
-/// presented and re-resolves it with an animation when the measured height arrives, which on
-/// iOS 16 shows a full-height sheet first and then shrinks it (visible stutter). Applying the
-/// custom detent directly on the presentation controller from `didMove(toParent:)` sets the
-/// final content-hugging height before the presentation transition starts.
+/// The sheet also passes the same height to SwiftUI's `.presentationDetents([.height(...)])`,
+/// which configures the initial detent synchronously at presentation. This controller then
+/// applies later content/state changes (search results, no-results card, Dynamic Type) reliably
+/// to the live presentation controller without a full-height flash or double bottom inset.
 struct OverviewSheetDetentController: UIViewControllerRepresentable {
     let height: CGFloat
 
@@ -46,6 +45,13 @@ final class OverviewSheetDetentHostController: UIViewController {
         self.view = view
     }
 
+    override func willMove(toParent parent: UIViewController?) {
+        super.willMove(toParent: parent)
+        // Attach as early as the UIKit hierarchy allows so the initial detent is set before
+        // the presentation animation becomes visible.
+        attachIfNeeded(animated: false)
+    }
+
     override func didMove(toParent parent: UIViewController?) {
         super.didMove(toParent: parent)
         attachIfNeeded(animated: false)
@@ -53,6 +59,11 @@ final class OverviewSheetDetentHostController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        attachIfNeeded(animated: false)
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
         attachIfNeeded(animated: false)
     }
 

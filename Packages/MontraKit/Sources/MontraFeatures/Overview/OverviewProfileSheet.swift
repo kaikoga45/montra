@@ -48,6 +48,11 @@ struct OverviewProfileSheet: View {
         sheetStack(rows: rows, selection: selection, isScrollable: isScrollable)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(MontraColor.background.ignoresSafeArea())
+            // SwiftUI's detent configures the initial presentation synchronously (avoiding an
+            // iOS 16 full-height flash); the UIKit bridge reliably applies later height changes
+            // (search results, no-results card, Dynamic Type) to the live presentation controller.
+            .presentationDetents([.height(detentHeight)])
+            .presentationDragIndicator(.visible)
             .background(
                 OverviewSheetDetentController(height: detentHeight)
                     .frame(width: 1, height: 1)

@@ -20,8 +20,6 @@ public struct TransactionsView: View {
     @State private var pendingTransferDelete: MontraDomain.Transaction?
     @State private var showingTransferDeleteAlert = false
     @State private var hidesTabBarForPushedRoute = false
-    @State private var qaOpenDetail = false
-    @State private var qaOpenBreakdown = false
 
     public init() {}
 
@@ -76,24 +74,6 @@ public struct TransactionsView: View {
             let validIDs = Set(categories.map(\.id))
             if !filters.categoryIDs.isSubset(of: validIDs) {
                 filters.categoryIDs.formIntersection(validIDs)
-            }
-        }
-        .onAppear {
-            let args = ProcessInfo.processInfo.arguments
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                if args.contains("-qaOpenFilter") {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { activeSheet = .filters }
-                }
-                if args.contains("-qaOpenEditor") {
-                    if args.contains("-qaBlocked") {
-                        for profile in store.data.profiles.dropFirst() {
-                            try? store.deleteProfile(id: profile.id)
-                        }
-                    }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { activeSheet = .editor }
-                }
-                if args.contains("-qaOpenDetail") { qaOpenDetail = true }
-                if args.contains("-qaOpenBreakdown") { qaOpenBreakdown = true }
             }
         }
     }
@@ -246,16 +226,6 @@ public struct TransactionsView: View {
                 case .breakdown(let kind):
                     BreakdownView(kind: kind)
                 }
-            }
-        }
-        .navigationDestination(isPresented: $qaOpenDetail) {
-            pushedDestination {
-                if let id = data.transactions.first?.id { TransactionDetailView(transactionID: id) }
-            }
-        }
-        .navigationDestination(isPresented: $qaOpenBreakdown) {
-            pushedDestination {
-                BreakdownView(kind: .expense)
             }
         }
     }
