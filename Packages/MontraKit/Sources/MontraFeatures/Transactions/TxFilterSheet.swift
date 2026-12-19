@@ -70,23 +70,6 @@ struct TxFilterSheet: View {
         .background(TxSheetDetentController(height: sheetHeight).frame(width: 1, height: 1))
         .presentationDetents([.height(sheetHeight)])
         .presentationDragIndicator(.visible)
-        .onAppear {
-            let qaArgs = ProcessInfo.processInfo.arguments
-            if qaArgs.contains("-qaCustomFilter") {
-                if let month = PeriodCalculator.range(for: .month, containing: now, calendar: calendar) {
-                    draft.dateFilter = .custom(month)
-                }
-            }
-            if qaArgs.contains("-qaOpenDateRange") {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { route = .dateRange }
-            }
-            if qaArgs.contains("-qaFilterProfiles") {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { route = .profiles }
-            }
-            if qaArgs.contains("-qaFilterCategories") {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { route = .categories }
-            }
-        }
         .sheet(item: $route) { route in
             switch route {
             case .profiles:
