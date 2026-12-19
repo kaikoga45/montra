@@ -78,11 +78,6 @@ struct BreakdownDateRangeSheet: View {
         .background(TxSheetDetentController(height: sheetHeight).frame(width: 1, height: 1))
         .presentationDetents([.height(sheetHeight)])
         .presentationDragIndicator(.visible)
-        .onAppear {
-            if ProcessInfo.processInfo.arguments.contains("-qaSelectCustomAfter") {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) { selectCustom() }
-            }
-        }
         .sheet(item: $dateField) { field in
             EditorDatePickerSheet(
                 title: field.title,
