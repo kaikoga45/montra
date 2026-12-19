@@ -12,6 +12,7 @@ This folder is the single entry point for **which document to read** and **which
 | 4 | [`Visual-Parity.md`](Visual-Parity.md) | Native-UI principles, mock → native mapping, allowed OS/data differences, parity rules | Before designing/implementing/reviewing any UI |
 | 5 | [`Design-Reference.md`](Design-Reference.md) | Product/feature map and behavior fundamentals | When you need feature semantics and screen/state orientation |
 | 6 | [`Engineering-Standards.md`](Engineering-Standards.md) | Code-level standards and mandatory gates | While writing or reviewing code |
+| 7 | [`Gitflow.md`](Gitflow.md) | Branching, integration, release, hotfix, and publish workflow | Before committing, branching, merging, tagging, releasing, or pushing |
 
 Supporting assets:
 - [`../AGENTS.md`](../AGENTS.md) — OpenCode project instruction/handover manual (orchestrator workflow, roles/ownership, commands, product decisions, lessons). Durable: no live status/progress snapshot.
