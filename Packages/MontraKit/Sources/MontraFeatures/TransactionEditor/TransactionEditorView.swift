@@ -81,19 +81,6 @@ public struct TransactionEditorView: View {
             }
             .onAppear {
                 loadDefaultsIfNeeded()
-                let qaArgs = ProcessInfo.processInfo.arguments
-                if qaArgs.contains("-qaBlocked") {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { changeKind(to: .transfer) }
-                }
-                if qaArgs.contains("-qaOpenCategoryPicker") {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { activePicker = .category }
-                }
-                if qaArgs.contains("-qaOpenProfilePicker") {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { activePicker = .profile }
-                }
-                if qaArgs.contains("-qaOpenDatePicker") {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { activePicker = .date }
-                }
             }
             .onChange(of: amountText) { newValue in
                 let formatted = CurrencyInputFormatter.liveFormat(newValue, currency: currency)
