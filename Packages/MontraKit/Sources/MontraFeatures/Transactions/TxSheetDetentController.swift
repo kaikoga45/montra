@@ -3,10 +3,11 @@ import UIKit
 
 // MARK: - TxSheetDetentController
 
-/// Bridges a measured content height to the enclosing sheet's `UISheetPresentationController`
-/// as a single custom detent. SwiftUI's `.presentationDetents([.height(...)])` does not always
-/// re-resolve a custom height after the sheet is on screen, so content-hugging sheets (and the
-/// Date Range sheet expanding for its Custom range section) update the sheet controller directly.
+/// Bridges measured content-height changes to the enclosing sheet's `UISheetPresentationController`
+/// as a single custom detent. Sheet views also pass the same state-derived height to SwiftUI's
+/// `.presentationDetents([.height(...)])`, which configures the initial detent synchronously at
+/// presentation (avoiding an iOS 16 full-height flash); this controller then applies later
+/// content/state changes reliably (Date Range Custom range, blocked editor, pickers, AX headers).
 struct TxSheetDetentController: UIViewControllerRepresentable {
     let height: CGFloat
 
@@ -126,7 +127,6 @@ final class TxSheetDetentHostController: UIViewController {
     private func apply(to sheet: UISheetPresentationController, animated: Bool) {
         let resolvedHeight = requestedHeight
         lastAppliedHeight = resolvedHeight
-        NSLog("TX_SHEET_HEIGHT resolved=%.2f", Double(resolvedHeight))
 
         let detent = UISheetPresentationController.Detent.custom(identifier: .init("montra.tx.content")) { context in
             min(resolvedHeight, context.maximumDetentValue)

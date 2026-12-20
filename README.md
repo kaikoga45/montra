@@ -14,6 +14,8 @@ Montra is a native iOS personal-finance app for tracking accumulated wealth acro
 | [`Docs/Visual-Parity.md`](Docs/Visual-Parity.md) | Native-UI principles, mock → native mapping, allowed differences, parity gates |
 | [`Docs/Design-Reference.md`](Docs/Design-Reference.md) | Product/feature map and behavior fundamentals |
 | [`Docs/Engineering-Standards.md`](Docs/Engineering-Standards.md) | Code-level standards and mandatory gates |
+| [`Docs/Gitflow.md`](Docs/Gitflow.md) | Gitflow branching, integration, release/hotfix, tagging, and publish rules |
+| [`Docs/Release-Template.md`](Docs/Release-Template.md) | Plain-language PR title/body and GitHub Release format (same body for both) |
 | `Designs/Montra.fig` | Design source of truth — pages `Screens` (80 light frames numbered 01–81, #51 unused, plus dark clones; #35 is the Dark Proof), `DSL` (tokens, Core components, and the `DSL ↔ Core — 1:1 mapping` frame), `Interactions`, `PRD`, `App Icon` — access via **open-pencil MCP** (pin the document whose `path` ends with `Designs/Montra.fig`). No stored reference PNG exports: use MCP on demand for any visual cross-check. |
 
 ## Architecture at a glance
@@ -78,4 +80,4 @@ Implementation is split across agents with one owner per directory; see `Docs/Wo
 | feature owners | their folder under `Sources/MontraFeatures` (Overview, Transactions/Breakdown/Transaction Editor, Profiles, Categories, Onboarding/Root, Settings) |
 | QA | independent behavior + visual parity audit; never edits others' files |
 
-**Mandatory pipeline:** Design (`Designs/Montra.fig` via open-pencil MCP) → Core (`MontraDesignSystem` + `Visual-Parity.md` mapping/spec rules; shared patterns routed to Core first) → Feature agents (native components/Core wrappers only, metadata-backed specs, no guessing) → per-feature pre-QA compliance audit **CLEAN** + orchestrator personal review → QA two-pass (all findings incl. lowest priority fixed/accepted) → integration build/tests/install. No stored reference PNG exports — use open-pencil MCP on demand. Agents edit only files they own; no commit unless asked. Full steps and gates: `Docs/Workflow-SOP.md`.
+**Mandatory pipeline:** Design (`Designs/Montra.fig` via open-pencil MCP) → Core (`MontraDesignSystem` + `Visual-Parity.md` mapping/spec rules; shared patterns routed to Core first) → Feature agents (native components/Core wrappers only, metadata-backed specs, no guessing) → per-feature pre-QA compliance audit **CLEAN** + orchestrator personal review → QA two-pass (all findings incl. lowest priority fixed/accepted) → integration build/tests/install. No stored reference PNG exports — use open-pencil MCP on demand. Agents edit only files they own; no commit unless asked (when asked follow `Docs/Gitflow.md`). Full steps and gates: `Docs/Workflow-SOP.md`.
