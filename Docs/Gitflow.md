@@ -18,6 +18,8 @@ Montra uses a **Gitflow** branching model for all git work (feature work, bug fi
 
 Prefixes are configured locally: `feature/`, `bugfix/`, `release/`, `hotfix/`, `support/`.
 
+**Branch protection:** both `main` and `develop` are protected on GitHub: pull requests are required (0 required approvals), force pushes and deletions are blocked, and the rules apply to administrators too (no bypass). All merges into either branch go through a pull request; direct pushes are rejected.
+
 ## Day-to-day flow
 
 1. Start from an up-to-date `develop`:
@@ -32,43 +34,55 @@ Prefixes are configured locally: `feature/`, `bugfix/`, `release/`, `hotfix/`, `
    Pull-request titles follow the branch name: replace the first `/` with `: ` and replace hyphens/underscores with spaces (for example `feature/new-charts` → `feature: new charts`).
 3. Make scoped changes in the owned files; never commit build output, caches, local secrets, or render artifacts (`.build/`, `DerivedData/`, `.DS_Store`, temp renders).
 4. Commit logically grouped changes with concise imperative messages; keep commits focused (for example docs separately from behavior changes). Report what changed and the commit(s).
-5. Push the branch when sharing/reviewing, then integrate into `develop` with a merge commit (`--no-ff`) or an approved pull request; delete the finished branch:
+5. Push the branch, open a pull request into **`develop`**, and merge it with a merge commit through GitHub; then delete the finished branch. Both `develop` and `main` are protected — never push directly to them:
    ```sh
    git push -u origin feature/<name>
+   # Open PR: feature/<name> → develop (title derived from branch; plain-language body)
+   # Merge the PR on GitHub (merge commit), then:
    git switch develop
-   git merge --no-ff feature/<name>
-   git push origin develop
+   git pull --ff-only
    git branch -d feature/<name>
    ```
-6. Never commit directly to `main`; `main` only receives release/hotfix merges.
+6. Never commit directly to `main` or `develop`; `main` only receives release/hotfix pull requests, and `develop` only receives feature/bugfix/back-merge pull requests.
 
 ## Release flow
 
-1. When `develop` is release-ready (QA CLEAN, integration build/tests/smoke complete), branch:
-   ```sh
-   git switch -c release/<version> develop
-   ```
-2. Run final verification on the release branch; only release fixes/docs/version changes belong here.
-3. Merge into `main`, tag the release, and push:
-   ```sh
-   git switch main
-   git merge --no-ff release/<version>
-   git tag -a v<version> -m "Release v<version>"
-   git push origin main --tags
-   ```
-4. Back-merge into `develop` so release fixes are not lost, then delete the release branch:
+1. When `develop` is release-ready (QA CLEAN, integration build/tests/smoke complete), create and push the release branch:
    ```sh
    git switch develop
-   git merge --no-ff release/<version>
-   git push origin develop
-   git branch -d release/<version>
+   git pull --ff-only
+   git switch -c release/<version>
+   git push -u origin release/<version>
    ```
+2. Run final verification on the release branch; only release fixes/docs/version changes belong here. Any additional commit stays on `release/<version>` and is pushed there.
+3. Open a pull request `release/<version>` → `main` and merge it through GitHub. Sync `main` locally and tag the merged release:
+   ```sh
+   git switch main
+   git pull --ff-only
+   git tag -a v<version> -m "v<version>"
+   git push origin v<version>
+   ```
+4. Back-merge into `develop` so release fixes are not lost: open a pull request `release/<version>` → `develop` (or merge the release tip via PR if it has commits not yet in `develop`), merge through GitHub, then delete the release branch locally and remotely:
+   ```sh
+   git switch develop
+   git pull --ff-only
+   git branch -d release/<version>
+   git push origin --delete release/<version>
+   ```
+5. If the release branch has no commits beyond what `develop` already has, the back-merge PR is unnecessary; delete the release branch after tagging.
 
 ## Hotfix flow
 
 1. Branch from `main`: `git switch -c hotfix/<version> main`.
 2. Fix and verify the production issue (same QA/build gates as normal changes).
-3. Merge into `main`, tag a patch release, push `main` + tags, then merge the hotfix into `develop` (and any active release branch) and push.
+3. Push the branch and open a pull request `hotfix/<version>` → `main`; merge through GitHub, then sync `main`, tag the patch release, and push the tag:
+   ```sh
+   git switch main
+   git pull --ff-only
+   git tag -a v<version> -m "v<version>"
+   git push origin v<version>
+   ```
+4. Back-merge into `develop` via a pull request `hotfix/<version>` → `develop` (and any active release branch) and merge through GitHub; delete the hotfix branch.
 
 ## Release & PR communication
 
@@ -82,6 +96,7 @@ Every release pull request and GitHub Release uses the concise, plain-language f
 ## Remote & publish hygiene
 
 - Canonical repository: `kaikoga45/montra` on the **personal** GitHub account. Verify the active git identity/remote before any push; never push to a work account or another project.
-- Push only the current branch to its configured upstream; do not force-push unless explicitly requested.
+- Protected branches (`main`, `develop`) reject direct pushes and force pushes — merges happen only through pull requests. Tag pushes are allowed; pushing a branch other than the protected target is allowed.
+- Push only the current branch (or tag) to its configured upstream; do not force-push unless explicitly requested. Branch rules are strict for admins too; temporary settings changes are needed only for an intentional emergency.
 - When the user asks to commit/push/release, follow this flow and report branches, commit hashes, tags, and push results. Do not create commits or push without an explicit request.
 - Keep the working tree clean between tasks; docs/design/QA changes follow their own propagation gates before commit.
