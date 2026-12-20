@@ -52,7 +52,7 @@
 - Add `#Preview` for main screens using in-memory/preview store (no real disk).
 - Domain tests required for balances, transfers, filters, formatting, CSV, analytics, date/period logic; add tests for every bug fix/contract.
 - Builds must finish with 0 errors and 0 new warnings. Use a unique derived-data path per agent to avoid build contention.
-- Never commit unless the user asks; when asked, follow **`Docs/Gitflow.md`** (Gitflow branches/merges/releases/tags, personal canonical remote). Never commit `.build/`, `DerivedData/`, render/cache artifacts, or secrets.
+- Can commit/push only when the user asks; follow `Docs/Gitflow.md`. `main`/`develop` are protected (PR-only, 0 approvals, admin bypass disabled, no force-push/deletion); never push directly to them. Never commit `.build/`, `DerivedData/`, render/cache artifacts, or secrets.
 
 ## 6. Mandatory gates (detail in `Workflow-SOP.md`)
 1. **Design approved** before implementation (user approval).
