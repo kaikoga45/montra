@@ -112,6 +112,7 @@ Delegate to QA agent (reuse the existing QA session). QA is two-pass and covers 
 4. Preferred simulator smoke test with `-demo`: inside `Scripts/sim-lock.sh`, terminate/uninstall any existing app (or clear its data container) so `-demo` seeds `SeedData.demo`, install the Debug build, launch with `-demo`, check, terminate, and restore/clean simulator state. Only the existing preferred simulator.
 5. Device Release build with team `9FW5BSB866`; install with `ios-deploy` if a physical device is connected and `ios-deploy` is available; otherwise report build succeeded + install pending device connection.
 6. Final docs close-out: docs updated, `DSL ↔ Core — 1:1 mapping` in sync, index links valid, no stale/conflicting statements, no stored reference exports. Commit/push only if the user asks, following `Docs/Gitflow.md`.
+7. **Release communication:** when opening release PRs or publishing GitHub Releases, follow `Docs/Release-Template.md` (PR title derived from branch name; release title matches tag; identical plain-language `Summary`/`Highlights`/`Notes` body, no `Checks`).
 7. Report build/test/install outcomes, QA results, and any known allowed differences.
 
 ## 3. Definition of Done (per change)
@@ -127,4 +128,4 @@ A change is done (build success) only when every box is checked:
 - [ ] QA two-pass clean; all defects incl. lowest priority fixed or explicitly accepted; unclear items resolved via follow-up discussion until agreed.
 - [ ] Project regenerated when needed; simulator build clean (0 errors / 0 new warnings); all tests pass on the preferred simulator; `-demo` smoke passed; device Release build/install status reported (install pending if no device connected); simulator rule respected (`DD330DAD-32C8-418D-886C-ED53BAACEE0A` only).
 - [ ] Docs and `DSL ↔ Core — 1:1 mapping` consistent; index/links valid; no conflicts; no stored reference exports.
-- [ ] If committing/pushing/releasing: Gitflow followed (`develop` integration; `feature/*`/`bugfix/*` from `develop` → merge `--no-ff`; `release/*`/`hotfix/*` → `main` + tag + back-merge; personal `kaikoga45/montra` remote only).
+- [ ] If committing/pushing/releasing: Gitflow followed (`develop` integration; `feature/*`/`bugfix/*` from `develop` → merge `--no-ff`; `release/*`/`hotfix/*` → `main` + tag + back-merge; personal `kaikoga45/montra` remote only). Release PR/GitHub Release follow `Docs/Release-Template.md` (plain-language title/body rules).

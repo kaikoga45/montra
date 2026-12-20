@@ -29,6 +29,7 @@ Prefixes are configured locally: `feature/`, `bugfix/`, `release/`, `hotfix/`, `
    ```sh
    git switch -c feature/<name>       # or bugfix/<name>
    ```
+   Pull-request titles follow the branch name: replace the first `/` with `: ` and replace hyphens/underscores with spaces (for example `feature/new-charts` → `feature: new charts`).
 3. Make scoped changes in the owned files; never commit build output, caches, local secrets, or render artifacts (`.build/`, `DerivedData/`, `.DS_Store`, temp renders).
 4. Commit logically grouped changes with concise imperative messages; keep commits focused (for example docs separately from behavior changes). Report what changed and the commit(s).
 5. Push the branch when sharing/reviewing, then integrate into `develop` with a merge commit (`--no-ff`) or an approved pull request; delete the finished branch:
@@ -68,6 +69,15 @@ Prefixes are configured locally: `feature/`, `bugfix/`, `release/`, `hotfix/`, `
 1. Branch from `main`: `git switch -c hotfix/<version> main`.
 2. Fix and verify the production issue (same QA/build gates as normal changes).
 3. Merge into `main`, tag a patch release, push `main` + tags, then merge the hotfix into `develop` (and any active release branch) and push.
+
+## Release & PR communication
+
+Every release pull request and GitHub Release uses the concise, plain-language format in [`Release-Template.md`](Release-Template.md):
+
+- **PR title** is derived from the branch name (`release/1.0.0` → `release: 1.0.0`; hyphens/underscores become spaces).
+- **GitHub Release title** exactly matches the git tag (`v1.0.0` → `v1.0.0`).
+- **Body:** identical `Summary`, `Highlights`, and optional `Notes` for both PR and release; no `Checks` section; short, user-focused, no implementation jargon.
+- Never claim an untested install or check in the PR/release text.
 
 ## Remote & publish hygiene
 
